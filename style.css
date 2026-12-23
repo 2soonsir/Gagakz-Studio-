@@ -30,3 +30,24 @@ article h2:first-child{margin-top:0}
 article ul{padding-left:20px}
 main{padding:40px 0;min-height:65vh}
 main h1{font-size:clamp(52px,11vw,100px);margin-bottom:24px}
+
+/* ===== Gaya arcade ===== */
+body{overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 20% 30%,#7b5cff40,transparent 35%),radial-gradient(circle at 80% 60%,#00d08433,transparent 35%),radial-gradient(circle at 50% 90%,#ff3d8b2b,transparent 30%);animation:drift 12s ease-in-out infinite alternate}
+h1{background-size:200% 100%;animation:shine 4s ease-in-out infinite alternate}
+.avatar{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 24px #7b5cff)}
+.btn{transition:.2s}
+.btn:hover{transform:scale(1.08) rotate(-2deg);background:#ffd23f}
+#projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+#projects h2{grid-column:1/-1;margin:0}
+.game,.game:hover,.game:focus-visible{--c:#00d084;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:220px;margin:0;padding:26px;border-left:0;border-bottom:6px solid var(--c);background:linear-gradient(160deg,transparent 30%,color-mix(in srgb,var(--c) 40%,transparent)),var(--feather)}
+.game:nth-of-type(2){--c:#ff3d8b}
+.game:nth-of-type(3){--c:#7b5cff}
+.game:nth-of-type(4){--c:#ffd23f}
+.game:hover,.game:focus-visible{transform:translateY(-10px) scale(1.03);filter:brightness(1.3)}
+.game b{color:var(--c)}
+.game:hover b::after{content:" ▶"}
+@keyframes drift{to{transform:translate(8%,-6%) scale(1.15)}}
+@keyframes shine{to{background-position:100% 0}}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
